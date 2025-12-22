@@ -26,10 +26,22 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(nlohmann_json)
 
+# Main executable
 add_executable(tinyagents ${source_files} src/main.cpp)
 
-# Link libraries to the executable
+# Link libraries to the main executable
 target_link_libraries(tinyagents PRIVATE 
+    CURL::libcurl 
+    OpenSSL::SSL 
+    OpenSSL::Crypto
+    nlohmann_json::nlohmann_json
+)
+
+# Tool example executable
+add_executable(tool_example ${source_files} examples/tool_example.cpp)
+
+# Link libraries to the tool example executable
+target_link_libraries(tool_example PRIVATE 
     CURL::libcurl 
     OpenSSL::SSL 
     OpenSSL::Crypto
