@@ -47,3 +47,14 @@ target_link_libraries(tool_example PRIVATE
     OpenSSL::Crypto
     nlohmann_json::nlohmann_json
 )
+
+# Google Search Tool example executable
+add_executable(google_search_example ${source_files} examples/google_search_example.cpp)
+
+# Link libraries to the google search example executable
+target_link_libraries(google_search_example PRIVATE 
+    CURL::libcurl 
+    OpenSSL::SSL 
+    OpenSSL::Crypto
+    nlohmann_json::nlohmann_json
+)
