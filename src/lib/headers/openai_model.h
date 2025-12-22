@@ -5,6 +5,7 @@
 #include <map>
 #include <vector>
 #include <optional>
+#include <variant>
 #include <nlohmann/json.hpp>
 
 class OpenAIModel {
