@@ -58,3 +58,14 @@ target_link_libraries(google_search_example PRIVATE
     OpenSSL::Crypto
     nlohmann_json::nlohmann_json
 )
+
+# Final Answer Tool example executable
+add_executable(final_answer_example ${source_files} examples/final_answer_example.cpp)
+
+# Link libraries to the final answer example executable
+target_link_libraries(final_answer_example PRIVATE 
+    CURL::libcurl 
+    OpenSSL::SSL 
+    OpenSSL::Crypto
+    nlohmann_json::nlohmann_json
+)
