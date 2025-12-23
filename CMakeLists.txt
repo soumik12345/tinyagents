@@ -90,3 +90,14 @@ target_link_libraries(multi_step_agent_example PRIVATE
     nlohmann_json::nlohmann_json
     ${UUID_LIBRARIES}
 )
+
+# OpenAI Model example executable
+add_executable(openai_model_example ${source_files} examples/openai_model_example.cpp)
+
+# Link libraries to the openai model example executable
+target_link_libraries(openai_model_example PRIVATE 
+    CURL::libcurl 
+    OpenSSL::SSL 
+    OpenSSL::Crypto
+    nlohmann_json::nlohmann_json
+)
