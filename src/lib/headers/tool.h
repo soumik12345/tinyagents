@@ -1,11 +1,11 @@
 #ifndef TOOL_H
 #define TOOL_H
 
-#include <string>
-#include <map>
-#include <functional>
-#include <nlohmann/json.hpp>
 #include <any>
+#include <functional>
+#include <map>
+#include <nlohmann/json.hpp>
+#include <string>
 
 class Tool {
 protected:
@@ -19,10 +19,8 @@ public:
     virtual ~Tool() = default;
 
     // Constructor with parameters
-    Tool(const std::string& name, 
-         const std::string& description,
-         const std::map<std::string, nlohmann::json>& inputs,
-         const std::string& output_type);
+    Tool(const std::string& name, const std::string& description,
+         const std::map<std::string, nlohmann::json>& inputs, const std::string& output_type);
 
     // Getters
     std::string get_name() const;
@@ -49,4 +47,4 @@ public:
     std::string to_string() const;
 };
 
-#endif // TOOL_H
+#endif  // TOOL_H

@@ -1,7 +1,7 @@
 ---
 BasedOnStyle: Google
 Language: Cpp
-Standard: c++23
+Standard: c++17
 ColumnLimit: 100
 IndentWidth: 4
 TabWidth: 4

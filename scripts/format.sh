@@ -37,6 +37,21 @@ check_format() {
 lint_code() {
     echo "🔎 Running clang-tidy..."
     
+    # Try to find clang-tidy in common locations
+    CLANG_TIDY=""
+    if command -v clang-tidy &> /dev/null; then
+        CLANG_TIDY="clang-tidy"
+    elif [ -f "/opt/homebrew/opt/llvm/bin/clang-tidy" ]; then
+        CLANG_TIDY="/opt/homebrew/opt/llvm/bin/clang-tidy"
+    elif [ -f "/usr/local/opt/llvm/bin/clang-tidy" ]; then
+        CLANG_TIDY="/usr/local/opt/llvm/bin/clang-tidy"
+    else
+        echo "⚠️  clang-tidy not found. Skipping linting."
+        echo "💡 Install with: brew install llvm"
+        echo "💡 Or add to PATH: export PATH=\"/opt/homebrew/opt/llvm/bin:\$PATH\""
+        return 0
+    fi
+    
     # Generate compile_commands.json if it doesn't exist
     if [ ! -f "build/compile_commands.json" ]; then
         echo "📦 Generating compile_commands.json..."
@@ -47,7 +62,7 @@ lint_code() {
     fi
     
     find "${SOURCE_DIRS[@]}" -type f \( -name "*.cpp" -o -name "*.h" -o -name "*.hpp" \) \
-        -exec clang-tidy -p build {} \;
+        -exec "$CLANG_TIDY" -p build {} \;
     echo "✅ Linting complete!"
 }
 
