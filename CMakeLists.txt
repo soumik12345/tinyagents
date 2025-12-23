@@ -48,6 +48,7 @@ target_link_libraries(tinyagents PRIVATE
 
 # Tool example executable
 add_executable(tool_example ${source_files} examples/tool_example.cpp)
+set_target_properties(tool_example PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/examples")
 
 # Link libraries to the tool example executable
 target_link_libraries(tool_example PRIVATE 
@@ -59,6 +60,7 @@ target_link_libraries(tool_example PRIVATE
 
 # Google Search Tool example executable
 add_executable(google_search_example ${source_files} examples/google_search_example.cpp)
+set_target_properties(google_search_example PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/examples")
 
 # Link libraries to the google search example executable
 target_link_libraries(google_search_example PRIVATE 
@@ -70,6 +72,7 @@ target_link_libraries(google_search_example PRIVATE
 
 # Final Answer Tool example executable
 add_executable(final_answer_example ${source_files} examples/final_answer_example.cpp)
+set_target_properties(final_answer_example PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/examples")
 
 # Link libraries to the final answer example executable
 target_link_libraries(final_answer_example PRIVATE 
@@ -81,6 +84,7 @@ target_link_libraries(final_answer_example PRIVATE
 
 # MultiStepAgent example executable
 add_executable(multi_step_agent_example ${source_files} examples/multi_step_agent_example.cpp)
+set_target_properties(multi_step_agent_example PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/examples")
 
 # Link libraries to the multi step agent example executable
 target_link_libraries(multi_step_agent_example PRIVATE 
@@ -93,6 +97,7 @@ target_link_libraries(multi_step_agent_example PRIVATE
 
 # OpenAI Model example executable
 add_executable(openai_model_example ${source_files} examples/openai_model_example.cpp)
+set_target_properties(openai_model_example PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/examples")
 
 # Link libraries to the openai model example executable
 target_link_libraries(openai_model_example PRIVATE 
