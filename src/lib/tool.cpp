@@ -1,11 +1,10 @@
 #include "headers/tool.h"
+
 #include <sstream>
 
 // Constructor with parameters
-Tool::Tool(const std::string& name, 
-           const std::string& description,
-           const std::map<std::string, nlohmann::json>& inputs,
-           const std::string& output_type)
+Tool::Tool(const std::string& name, const std::string& description,
+           const std::map<std::string, nlohmann::json>& inputs, const std::string& output_type)
     : name(name), description(description), inputs(inputs), output_type(output_type) {}
 
 // Getters
@@ -53,13 +52,13 @@ nlohmann::json Tool::to_json_schema() const {
     schema["type"] = "function";
     schema["function"]["name"] = name;
     schema["function"]["description"] = description;
-    
+
     // Build parameters schema
     nlohmann::json parameters;
     parameters["type"] = "object";
     parameters["properties"] = nlohmann::json::object();
     nlohmann::json required = nlohmann::json::array();
-    
+
     for (const auto& [param_name, param_info] : inputs) {
         parameters["properties"][param_name] = param_info;
         // Add to required if not explicitly marked as optional
@@ -67,13 +66,13 @@ nlohmann::json Tool::to_json_schema() const {
             required.push_back(param_name);
         }
     }
-    
+
     if (!required.empty()) {
         parameters["required"] = required;
     }
-    
+
     schema["function"]["parameters"] = parameters;
-    
+
     return schema;
 }
 

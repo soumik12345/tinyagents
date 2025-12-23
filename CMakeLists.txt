@@ -17,6 +17,15 @@ include_directories(${PROJECT_NAME} ${CMAKE_SOURCE_DIR}/src/lib/headers)
 find_package(CURL REQUIRED)
 find_package(OpenSSL REQUIRED)
 
+# Find UUID library (required for MultiStepAgent)
+if(APPLE)
+    # On macOS, uuid is part of the system
+    set(UUID_LIBRARIES "")
+elseif(UNIX)
+    find_package(PkgConfig REQUIRED)
+    pkg_check_modules(UUID REQUIRED uuid)
+endif()
+
 # Use FetchContent to download nlohmann_json
 include(FetchContent)
 FetchContent_Declare(
@@ -68,4 +77,16 @@ target_link_libraries(final_answer_example PRIVATE
     OpenSSL::SSL 
     OpenSSL::Crypto
     nlohmann_json::nlohmann_json
+)
+
+# MultiStepAgent example executable
+add_executable(multi_step_agent_example ${source_files} examples/multi_step_agent_example.cpp)
+
+# Link libraries to the multi step agent example executable
+target_link_libraries(multi_step_agent_example PRIVATE 
+    CURL::libcurl 
+    OpenSSL::SSL 
+    OpenSSL::Crypto
+    nlohmann_json::nlohmann_json
+    ${UUID_LIBRARIES}
 )
